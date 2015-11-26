@@ -6,6 +6,21 @@
 
 **EventHandlerMap** passes Events to EventHandlers etc
 
+`class EventMap`
+`{`
+`std::map<EventType, std::vector<EventHandler>> eventHandlerMap`
+`std::queue<Event* event> eventQueue; `
+`void QueueEvent(Event* event); `
+`};`
 
+`class EventHandler`
+`{`
+`std::vector<ITransform>`
+
+`std::vector<Event>* PassEvent(Event* event)`
+`};`
+
+`class ITransform`
+`{};`
 
 
