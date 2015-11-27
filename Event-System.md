@@ -10,23 +10,23 @@ The event system will ideally solve the issue of inter-component communication, 
 Here's a small case study, suppose we want a button, a button entity requires (in the very least) a transform component (position/orientation), a clickable component (TODO: less awkward name) so as to respond to mouse click events and probably a graphics component so we can see it (not if you want it to be hidden). 
 
 
-simpleButtonEntity->AddComponent(new GraphicsComponent(...));  
+_simpleButtonEntity->AddComponent(new GraphicsComponent(...));  _
 
-simpleButtonEntity->AddComponent(new TransformComponent(...));  
+_simpleButtonEntity->AddComponent(new TransformComponent(...));  _
  
-simpleButtonEntity->AddComponent(new ClickableComponent(...));  
+_simpleButtonEntity->AddComponent(new ClickableComponent(...)); _ 
  
  
-simpleClickHandler->AddEntity(simpleButtonEntity);  
+_simpleClickHandler->AddEntity(simpleButtonEntity);  _
 
-eventMap->HookEventHandler(simpleClickHandler);  
+_eventMap->HookEventHandler(simpleClickHandler); _ 
  
 
 ... some time later, when the mouse is clicked ... 
 
-eventMap->QueueEvent(mouseClickEvent);  
+_eventMap->QueueEvent(mouseClickEvent);  _
 
-simpleButtonClickHandler->HandleEvent(mouseClickEvent);  
+_simpleButtonClickHandler->HandleEvent(mouseClickEvent);  _
 
 
 Next issue is how do we trigger logic particular to that button? eg starting a new game, killing another entity etc?
