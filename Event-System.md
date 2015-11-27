@@ -17,16 +17,16 @@ _simpleButtonEntity->AddComponent(new TransformComponent(...));_
 _simpleButtonEntity->AddComponent(new ClickableComponent(...));_   
  
  
-_simpleClickHandler->AddEntity(simpleButtonEntity);_  
+_simpleButtonClickHandler->AddEntity(simpleButtonEntity);_  
 
 _eventMap->HookEventHandler(simpleClickHandler);_  
  
 
 ... some time later, when the mouse is clicked ... 
 
-_eventMap->QueueEvent(mouseClickEvent);  _
+_eventMap->QueueEvent(mouseClickEvent);_
 
-_simpleButtonClickHandler->HandleEvent(mouseClickEvent);  _
+_simpleButtonClickHandler->HandleEvent(mouseClickEvent);_
 
 
 Next issue is how do we trigger logic particular to that button? eg starting a new game, killing another entity etc?
