@@ -10,16 +10,16 @@ The event system will ideally solve the issue of inter-component communication, 
 Here's a small case study, suppose we want a button, a button entity requires (in the very least) a transform component (position/orientation), a clickable component (TODO: less awkward name) so as to respond to mouse click events and probably a graphics component so we can see it (not if you want it to be hidden). 
 
 
-_simpleButtonEntity->AddComponent(new GraphicsComponent(...));  _
+_simpleButtonEntity->AddComponent(new GraphicsComponent(...));_  
 
-_simpleButtonEntity->AddComponent(new TransformComponent(...));  _
+_simpleButtonEntity->AddComponent(new TransformComponent(...));_  
  
-_simpleButtonEntity->AddComponent(new ClickableComponent(...)); _ 
+_simpleButtonEntity->AddComponent(new ClickableComponent(...));_   
  
  
-_simpleClickHandler->AddEntity(simpleButtonEntity);  _
+_simpleClickHandler->AddEntity(simpleButtonEntity);_  
 
-_eventMap->HookEventHandler(simpleClickHandler); _ 
+_eventMap->HookEventHandler(simpleClickHandler);_  
  
 
 ... some time later, when the mouse is clicked ... 
