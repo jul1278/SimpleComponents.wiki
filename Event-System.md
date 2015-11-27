@@ -7,6 +7,9 @@ The event system will ideally solve the issue of inter-component communication, 
 **EventMap** maps **EventHandler**s to **EventTypes** and passes **Events** to **EventHandler**s and asks them to process 
 
 
+Here's a small case study, suppose we want a button, a button entity requires (in the very least) a transform component (position/orientation), a clickable component (TODO: less awkward name) so as to respond to mouse click events and probably a graphics component so we can see it (not if you want it to be hidden). 
+
+
 
 
 
