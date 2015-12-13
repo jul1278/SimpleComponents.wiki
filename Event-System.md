@@ -2,4 +2,4 @@ Clearly there are some 'EventHandlers' which want to respond to large vectors of
 
 Other event handlers ideally just operate on a specific group of components (actually an entity), for example, some particular button logic might want to toggle another button when it receives a MouseClick event. 
 
-Perhaps actually the first group should be called 'EventProcess' and the latter, 'EventHandler' 
+Perhaps actually the first group should be called 'ComponentProcess' and the latter, 'EventHandler' 
