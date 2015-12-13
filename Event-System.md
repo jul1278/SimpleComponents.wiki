@@ -1,38 +1,5 @@
+Clearly there are some 'EventHandlers' which want to respond to large vectors of components, eg, the MouseEventHandler, wants to receive large arrays of TransformComponents and ClickAbleComponents and determine which ClickAbleComponent/TransformComponent pairs should respond to particular mouse events, eg, MouseOver, MouseOn, MouseOff, MouseLeftButtonDown, MouseLeftButtonUp, etc etc. 
 
-The event system will ideally solve the issue of inter-component communication, here's the current 'plan' based on a simple case of 'clickable' entities, eg, buttons, selectable units in rts etc.
+Other event handlers ideally just operate on a specific group of components (actually an entity), for example, some particular button logic might want to toggle another button when it receives a MouseClick event. 
 
-
-**EventHandlers** contain game logic which triggers in response to an event, **EventHandler**s can also generate **Events**.
-
-**EventMap** maps **EventHandler**s to **EventTypes** and passes **Events** to **EventHandler**s and asks them to process 
-
-
-Here's a small case study, suppose we want a button, a button entity requires (in the very least) a transform component (position/orientation), a clickable component (TODO: less awkward name) so as to respond to mouse click events and probably a graphics component so we can see it (not if you want it to be hidden). 
-
-
-_simpleButtonEntity->AddComponent(new GraphicsComponent(...));_  
-
-_simpleButtonEntity->AddComponent(new TransformComponent(...));_  
- 
-_simpleButtonEntity->AddComponent(new ClickableComponent(...));_   
- 
- 
-_simpleButtonClickHandler->AddEntity(simpleButtonEntity);_  
-
-_eventMap->HookEventHandler(simpleClickHandler);_  
- 
-
-... some time later, when the mouse is clicked ... 
-
-_eventMap->QueueEvent(mouseClickEvent);_
-
-_simpleButtonClickHandler->HandleEvent(mouseClickEvent);_
-
-
-Next issue is how do we trigger logic particular to that button? eg starting a new game, killing another entity etc?
-
-
-
-
-
-
+Perhaps actually the first group should be called 'EventProcess' and the latter, 'EventHandler' 
