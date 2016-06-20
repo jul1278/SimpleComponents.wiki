@@ -1,0 +1,9 @@
+# Simple Components
+
+Since I seem to have run into a few problems on the Components project it looks like I might have to do a bit of re-write of at least of some sections. The following is a summary of what worked (briefly) and what didn't (more detail). I'm trying to use the issues section for work item/bug tracking so I'm going to put this here for now.
+
+- hard to delete components
+- hard (not efficient) to find the parent of a component
+- hard to draw complex things which evolve/change over time
+- No (obvious) way to create a "catch all" generic event handler methods (take IEventArgs* as an argument)
+- Can't dynamically bind to events at runtime
