@@ -7,3 +7,6 @@ Since I seem to have run into a few problems on the Components project it looks 
 - hard to draw complex things which evolve/change over time
 - No (obvious) way to create a "catch all" generic event handler methods (take IEventArgs* as an argument)
 - Can't dynamically bind to events at runtime
+
+
+more to follow...
