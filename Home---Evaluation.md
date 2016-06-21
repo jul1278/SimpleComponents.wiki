@@ -24,4 +24,3 @@ component ids vs component pointers
 + low coupling
 + Can move component memory around (eg vector resize)
 - overhead to get the child component
--  
