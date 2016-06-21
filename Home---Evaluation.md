@@ -9,4 +9,19 @@ Since I seem to have run into a few problems on the Components project it looks 
 - Can't dynamically bind to events at runtime
 
 
-more to follow...
+## ComponentRepository v2
+
+component ids vs component pointers
+
+### Storing Pointers
++ easy to get the child component
++ faster
+- have to do null checks every where or risk nullptrs
+- can't move components around because the pointers will break
+- higher coupling
+
+### Id Components
++ low coupling
++ Can move component memory around (eg vector resize)
+- overhead to get the child component
+-  
