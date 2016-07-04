@@ -1,3 +1,8 @@
+
+## Update - 04/07/2016
+
+the first two problems on the list below have more or less been solved. Now using component ID's to link components (hard to delete components) and entity ID's to associate groups of components (hard to find 'parent' of a component). I was somewhat worried that this would lead to slower performance but it hasn't
+
 # Simple Components
 
 Since I seem to have run into a few problems on the Components project it looks like I might have to do a bit of re-write of at least of some sections. The following is a summary of what worked (briefly) and what didn't (more detail). I'm trying to use the issues section for work item/bug tracking so I'm going to put this here for now.
