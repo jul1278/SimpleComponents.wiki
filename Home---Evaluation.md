@@ -1,7 +1,7 @@
 
 ## Update - 04/07/2016
 
-the first two problems on the list below have more or less been solved. Now using component ID's to link components (hard to delete components) and entity ID's to associate groups of components (hard to find 'parent' of a component). I was somewhat worried that this would lead to slower performance but it does not seem to have. Of course as I haven't been measuring performance, this is hard to be sure of. 
+the first two problems on the list below have more or less been solved. Now using component ID's to link components (hard to delete components) and entity ID's to associate groups of components (hard to find 'parent' of a component). I was somewhat worried that this would lead to slower performance but it does not seem to have. Of course as I haven't been measuring performance, this is hard to be sure of. I have added an issue to develop performance logging tests. 
 
 # Simple Components
 
