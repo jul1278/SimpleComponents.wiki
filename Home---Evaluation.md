@@ -1,3 +1,6 @@
+## Update - 10/07/2016
+
+Placeholder: write about performance (cache layer idea)
 
 ## Update - 04/07/2016
 
