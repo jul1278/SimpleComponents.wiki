@@ -100,7 +100,30 @@ What's going on here? The IStage interface which we're implementing requires tha
 
 The only other thing we do in this class is to call InsertAction, an action is sort of like an entity in other game engines, however rather than storing any data it mostly just contains logic in fact the bulk of the game logic will go in Action classes. 
 
-In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction. Both IStage and IAction implementations are capable of popping and pushing to the stage queue. 
+In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction. Both IStage and IAction implementations are capable of popping and pushing to the stage queue. Hopefully this will become clearer as we actually work with the queue. 
+
+What are the objects we new up and pass to IStage? gameApp is simply a pointer to the parent SimpleGameApp. ComponentCollectionRepository and Physics are pretty important objects which you'll do a lot of work with. 
+
+We're actually getting pretty close to being able to render something, we'll get around to working with actions later so comment out the line calling InsertAction().
+
+Inside the constructor add the following line
+
+```
+auto componentCollectionRepository = this->GetComponentCollectionRepository();
+auto graphics = this->GetGraphics();
+``` 
+
+We got a local pointer to the ComponentCollectionRepository and to the Graphics object. 
+Now let's render some stuff. First we'll create some text and some shapes. Again inside the constructor:
+
+```
+auto textResourceId = graphics->AddGraphicsResource(new TextGraphicsResource("Hello World!", 25, Color(Color::Blue)));
+```
+
+
+
+
+
 
 
 
