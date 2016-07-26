@@ -98,5 +98,9 @@ public:
 Don't worry if your IDE complains about SimpleGameAction, we'll implement it next. 
 What's going on here? The IStage interface which we're implementing requires that we pass in a few objects via the constructor (This isn't actually very safe - if there's an exception the class wont be constructed properly and you'll get a memory leak, this will get fixed in the near future). 
 
+The only other thing we do in this class is to call InsertAction, an action is sort of like an entity in other game engines, however rather than storing any data it mostly just contains logic in fact the bulk of the game logic will go in Action classes. 
+
+In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction.
+
 
 
