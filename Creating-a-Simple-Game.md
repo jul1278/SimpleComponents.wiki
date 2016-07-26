@@ -68,6 +68,35 @@ We're still missing a few things from this class but we'll come back to it.
 
 Next we'll implement the stage, open up SimpleGameStage.h and add the following:
 
+```
+#ifndef SIMPLE_GAME_STAGE_H
+#define SIMPLE_GAME_STAGE_H
+
+#include "Game/IGameApp.h"
+#include "Game/IStage.h"
+#include "SimpleGame/SimpleGameAction.h"
+
+class SimpleGameStage : public IStage
+{
+public:
+
+    SimpleGameStage(IGameApp* gameApp) : 
+    IStage(gameApp, new ComponentCollectionRepository, 
+        new Physics(gameApp->GetGraphics()->WindowWidth(), gameApp->GetGraphics()->WindowHeight()) 
+    )
+    {
+        this->InsertAction(new SimpleGameAction(this)); 
+    }
+    
+    ~SimpleGameStage() {} 
+    void Update() override final {}
+};
+
+#endif // SIMPLE_GAME_STAGE_H
+```
+
+Don't worry if your IDE complains about SimpleGameAction, we'll implement it next. 
+What's going on here? The IStage interface which we're implementing requires that we pass in a few objects via the constructor (This isn't actually very safe - if there's an exception the class wont be constructed properly and you'll get a memory leak, this will get fixed in the near future). 
 
 
 
