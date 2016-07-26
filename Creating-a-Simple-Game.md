@@ -100,7 +100,7 @@ What's going on here? The IStage interface which we're implementing requires tha
 
 The only other thing we do in this class is to call InsertAction, an action is sort of like an entity in other game engines, however rather than storing any data it mostly just contains logic in fact the bulk of the game logic will go in Action classes. 
 
-In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction.
+In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction. Both IStage and IAction implementations are capable of popping and pushing to the stage queue. 
 
 
 
