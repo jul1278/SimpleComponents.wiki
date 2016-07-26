@@ -1,7 +1,3 @@
-## Update - 10/07/2016
-
-Placeholder: write about performance (cache layer idea)
-
 ## Update - 04/07/2016
 
 the first two problems on the list below have more or less been solved. Now using component ID's to link components (hard to delete components) and entity ID's to associate groups of components (hard to find 'parent' of a component). I was somewhat worried that this would lead to slower performance but it does not seem to have. Of course as I haven't been measuring performance, this is hard to be sure of. I have added an issue to develop performance logging tests. 
@@ -25,7 +21,7 @@ component ids vs component pointers
 ### Storing Pointers
 + easy to get the child component
 + faster
-- have to do null checks every where or risk nullptrs
+- have to do null checks everywhere or risk nullptrs
 - can't move components around because the pointers will break
 - higher coupling
 
