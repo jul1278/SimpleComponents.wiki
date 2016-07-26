@@ -28,34 +28,46 @@ Start by opening up SimpleGameApp.h and add the following code:
 
 class SimpleGameApp : public IGameApp
 {
-	int windowHeight;
-	int windowWidth;
-	std::string appName;
+    int windowHeight;
+    int windowWidth;
+    std::string appName;
 
-	SDLEventCollector* sdlEventCollector;
-	Graphics* graphics;
-	ComponentCollectionRepository* componentCollectionRepository; 
+    Graphics* graphics;
+    IStage* simpleGameStage;
 
 public:
 
-	SimpleGameApp()
-	{
-	}
+    SimpleGameApp()
+    {
+        this->windowHeight = 480;
+        this->windowWidth = 640;
+        this->appName = "Simple Game";
 
+        this->graphics = new Graphics(this->windowWidth, this->windowHeight, this->appName);
+    }
 
-	~SimpleGameApp()
-	{
-		delete this->componentCollectionRepository;
-	}
+    ~SimpleGameApp()
+    {
+        delete this->graphics; 
+    }
 
-	Graphics* GetGraphics() override final
-	{
-		return this->graphics; 
-	}
+    Graphics* GetGraphics() override final
+    {
+        return this->graphics; 
+    }
 };
 
 #endif // SIMPLE_GAME_APP_H
 ```
+
+SimpleGameApp is a class which is basically responsible for providing a graphics implementation and inserting 'stages'.
+We also provide an 'appName' (which is the title of the window) and the resolution. 
+The base class IGameApp handles all the updating, coordinating and stuff like that so you don't have to worry about that. Don't forget that you have to clean up the graphics object you allocate here. 
+
+We're still missing a few things from this class but we'll come back to it.  
+
+Next we'll implement the stage, open up SimpleGameStage.h and add the following:
+
 
 
 
