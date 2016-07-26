@@ -9,6 +9,15 @@ Source/SimpleGame/
 Resources/SimpleGame/ 
 ```
 
+Next we'll add a few files under Headers/SimpleGame/:
+
+```
+SimpleGameApp.h
+SimpleGameStage.h
+SimpleGameAction.h
+```
+
+
 
 
 
