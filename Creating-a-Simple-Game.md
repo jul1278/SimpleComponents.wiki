@@ -17,7 +17,45 @@ SimpleGameStage.h
 SimpleGameAction.h
 ```
 
+Start by opening up SimpleGameApp.h and add the following code:
 
+```
+#ifndef SIMPLE_GAME_APP_H
+#define SIMPLE_GAME_APP_H
+
+#include "Game/IGameApp.h"
+#include "Components/ComponentCollectionRepository.h"
+
+class SimpleGameApp : public IGameApp
+{
+	int windowHeight;
+	int windowWidth;
+	std::string appName;
+
+	SDLEventCollector* sdlEventCollector;
+	Graphics* graphics;
+	ComponentCollectionRepository* componentCollectionRepository; 
+
+public:
+
+	SimpleGameApp()
+	{
+	}
+
+
+	~SimpleGameApp()
+	{
+		delete this->componentCollectionRepository;
+	}
+
+	Graphics* GetGraphics() override final
+	{
+		return this->graphics; 
+	}
+};
+
+#endif // SIMPLE_GAME_APP_H
+```
 
 
 
