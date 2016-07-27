@@ -163,10 +163,22 @@ graphics->UpdateGraphics(graphicsComponents, transformComponents);
 graphics->Present();
 ```
 
-Now we should be able to compile and run the program, if everything works correctly we should see a blank screen with the text "Hello World!" written in blue in the middle of the screen. 
-
 So how does this work? First, just like before we're getting pointers to the ComponentCollectionRepository and Graphics. 
 Then we're querying the ComponentCollectionRepository for components of type 'GraphicsComponent' and then of type 'TransformComponent' we then pass those to Graphics. Making sure to clear and present the graphics. Inside UpdateGraphics() we iterate through the graphicsComponents matching up an IGraphicsResource and a TransformComponent and rendering the IGraphicsResource with the TransformComponent (as described a few paragraphs up).
+
+Now we should be able to compile and run the program, before we can do that we need one more bit of code, go main.cpp and add the following inside the main() function
+
+make sure to #include "SimpleGame/SimpleGameApp.h"
+
+```
+SimpleGameApp simpleGameApp;
+simpleGameApp.Run();
+
+return 0;
+```
+
+if everything works correctly we should see a blank screen with the text "Hello World!" written in blue in the middle of the screen. 
+
 
   
 
