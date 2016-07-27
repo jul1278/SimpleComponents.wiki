@@ -120,6 +120,50 @@ Now let's render some stuff. First we'll create some text and some shapes. Again
 auto textResourceId = graphics->AddGraphicsResource(new TextGraphicsResource("Hello World!", 25, Color(Color::Blue)));
 ```
 
+Here we've created a 'TextGraphicsResource' and asked our graphics object to store it and give us back and Id number to access it by. A GraphicsResource is *not* a component. In the constructor we've passed in arguments to specify the text, the size of the text and the color. 
+
+However we can't draw our text without also creating a few components which tell the TextGraphicsResource where to render itself. So, Add the following code:
+
+```
+auto transformComponent = componentCollectionRepository->NewComponent<TransformComponent>();
+auto graphicsComponent = componentCollectionRepository->NewComponent<GraphicsComponent>(); 
+```
+
+What this code is doing is asking the ComponentCollectionRepository (like a big database of components) to allocate us some components, we've created a TransformComponent and a GraphicsComponent. 
+
+In our simple 'game' we need the TransformComponent so we can tell the renderer where to draw the TextGraphicsResource we created earlier and the GraphicsComponent basically links the TextGraphicsResource with a TransfromComponent. Connect everything up with the following code:
+
+```
+transformComponent->position = Vector2D(320.0f, 240.0f); 
+graphicsComponent->transformComponentId = transformComponent->Id
+graphicsComponent->resourceId =  textResourceId; 
+```
+
+Here we've given the TransformComponent a position however we could also assign a scale and an orientation if we wanted to. We've also used the GraphicsComponent to connect the TextGraphicsResource to the TransformComponent. Behind the scenes the renderer will look at the GraphicsComponent and grab the correct TransformComponent and GraphicsResource and render.
+
+There's only one more bit we have to do to render, inside the Update() function, add the following code:
+
+```
+auto componentCollectionRepository = this->GetComponentCollectionRepository();
+auto graphics = this->GetGraphics();
+
+auto graphicsComponents = componentCollectionRepository->Select<GraphicsComponent>();
+auto transformComponents = componentCollectionRepository->Select<TransformComponent>();
+
+graphics->Clear();
+graphics->UpdateGraphics(graphicsComponents, transformComponents); 
+graphics->Present();
+```
+
+Now we should be able to compile and run the program, if everything works correctly we should see a blank screen with the text "Hello World!" written in blue in the middle of the screen. 
+
+So how does this work? First, just like before we're getting pointers to the ComponentCollectionRepository and Graphics. 
+Then we're querying the ComponentCollectionRepository for components of type 'GraphicsComponent' and then of type 'TransformComponent' we then pass those to Graphics. Making sure to clear and present the graphics. 
+
+  
+
+ 
+
 
 
 
