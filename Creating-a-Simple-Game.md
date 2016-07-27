@@ -131,7 +131,15 @@ auto graphicsComponent = componentCollectionRepository->NewComponent<GraphicsCom
 
 What this code is doing is asking the ComponentCollectionRepository (like a big database of components) to allocate us some components, we've created a TransformComponent and a GraphicsComponent. 
 
-In our simple 'game' we need the TransformComponent so we can tell the renderer where to draw the TextGraphicsResource we created earlier and the GraphicsComponent basically links the TextGraphicsResource with a TransfromComponent. Connect everything up with the following code:
+In our simple 'game' we need the TransformComponent so we can tell the renderer where to draw the TextGraphicsResource we created earlier and the GraphicsComponent basically links the TextGraphicsResource with a TransfromComponent. TextGraphicsResource is an implementation of IGraphicsResource which specifies the following function: 
+
+```
+virtual void Render(SDL_Renderer*, TransformComponent*) = 0; 
+```
+
+What this means is that the GraphicsResource is actually independent of the Components required to draw it, so, if you have a bunch of entities that all the look the same you can render them with the same GraphicsComponent just by passing in different TransformComponents. 
+
+Connect everything up with the following code:
 
 ```
 transformComponent->position = Vector2D(320.0f, 240.0f); 
@@ -158,7 +166,7 @@ graphics->Present();
 Now we should be able to compile and run the program, if everything works correctly we should see a blank screen with the text "Hello World!" written in blue in the middle of the screen. 
 
 So how does this work? First, just like before we're getting pointers to the ComponentCollectionRepository and Graphics. 
-Then we're querying the ComponentCollectionRepository for components of type 'GraphicsComponent' and then of type 'TransformComponent' we then pass those to Graphics. Making sure to clear and present the graphics. 
+Then we're querying the ComponentCollectionRepository for components of type 'GraphicsComponent' and then of type 'TransformComponent' we then pass those to Graphics. Making sure to clear and present the graphics. Inside UpdateGraphics() we iterate through the graphicsComponents matching up an IGraphicsResource and a TransformComponent and rendering the IGraphicsResource with the TransformComponent (as described a few paragraphs up).
 
   
 
