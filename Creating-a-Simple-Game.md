@@ -1,5 +1,7 @@
 To start off, clone the latest code and follow the build instructions in the readme. Make sure the tests complete successfully. In this tutorial I'll walk through the process of creating a simple 'game' with a character who can walk around. Later on after we've got the basics down, we'll add some more interesting features.
 
+## Create Directory/Files
+
 The first thing we'll do is create some folders to keep our code and resources organised 
 Beneath the SimpleComponents directory create the following:
 
@@ -16,6 +18,8 @@ SimpleGameApp.h
 SimpleGameStage.h
 SimpleGameAction.h
 ```
+
+## GameApp
 
 Start by opening up SimpleGameApp.h and add the following code:
 
@@ -66,6 +70,8 @@ The base class IGameApp handles all the updating, coordinating and stuff like th
 
 We're still missing a few things from this class but we'll come back to it.  
 
+## GameStage
+
 Next we'll implement the stage, open up SimpleGameStage.h and add the following:
 
 ```
@@ -103,6 +109,8 @@ The only other thing we do in this class is to call InsertAction, an action is s
 In order to understand the relationship between IGameApp, IStage and IAction. There should only be one IGameApp implementation which stores a number of Stages. Each stage in turn manages a number of actions. Imagine the Stages stored in a queue, IGameApp updates only the head of the queue and IStage in turn updates each IAction. Both IStage and IAction implementations are capable of popping and pushing to the stage queue. Hopefully this will become clearer as we actually work with the queue. 
 
 What are the objects we new up and pass to IStage? gameApp is simply a pointer to the parent SimpleGameApp. ComponentCollectionRepository and Physics are pretty important objects which you'll do a lot of work with. 
+
+##Rendering Stuff
 
 We're actually getting pretty close to being able to render something, we'll get around to working with actions later so comment out the line calling InsertAction().
 
